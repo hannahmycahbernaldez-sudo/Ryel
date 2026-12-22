@@ -1,69 +1,332 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [showSunflower, setShowSunflower] = useState(false);
+  const [showHearts, setShowHearts] = useState(false);
+
+  const handleExplore = () => {
+    if (showSunflower) return;
+
+    setShowSunflower(true);
+
+    setTimeout(() => {
+      setShowSunflower(false);
+
+      document.getElementById("about")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 1800);
+  };
+
+  const handleOpenLetter = () => {
+    if (isOpen) return;
+
+    setIsOpen(true);
+    setShowHearts(true);
+
+    setTimeout(() => {
+      setShowHearts(false);
+    }, 1800);
+  };
+
+  const sunflowerPositions = [
+    ["-180px", "-220px"],
+    ["-80px", "-280px"],
+    ["80px", "-250px"],
+    ["190px", "-180px"],
+    ["260px", "-50px"],
+    ["200px", "130px"],
+    ["100px", "230px"],
+    ["-100px", "250px"],
+    ["-230px", "130px"],
+    ["-270px", "-30px"],
+    ["-150px", "40px"],
+    ["40px", "-80px"],
+    ["150px", "70px"],
+    ["-40px", "150px"],
+    ["280px", "220px"],
+    ["-300px", "-200px"],
+    ["30px", "-320px"],
+    ["-40px", "300px"],
+  ];
+
+  const heartPositions = [
+    ["-180px", "-220px"],
+    ["-80px", "-280px"],
+    ["80px", "-250px"],
+    ["190px", "-180px"],
+    ["260px", "-50px"],
+    ["200px", "130px"],
+    ["100px", "230px"],
+    ["-100px", "250px"],
+    ["-230px", "130px"],
+    ["-270px", "-30px"],
+    ["-150px", "40px"],
+    ["40px", "-80px"],
+    ["150px", "70px"],
+    ["-40px", "150px"],
+    ["280px", "220px"],
+    ["-300px", "-200px"],
+    ["30px", "-320px"],
+    ["-40px", "300px"],
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <main className="min-h-screen bg-[#FFF8F5] text-[#5C3042]">
+
+      {/* NAVBAR */}
+      <nav className="flex items-center justify-between px-8 py-6 md:px-16">
+        <h2 className="text-2xl font-bold">
+          for Ryel.
+        </h2>
+
+        <div className="hidden gap-8 text-sm md:flex">
+          <a href="#home" className="transition hover:text-[#AD526F]">Home</a>
+          <a href="#about" className="transition hover:text-[#AD526F]">About</a>
+          <a href="#memories" className="transition hover:text-[#AD526F]">Memories</a>
+          <a href="#letter" className="transition hover:text-[#AD526F]">Letter</a>
+        </div>
+      </nav>
+
+      {/* HERO SECTION */}
+      <section
+        id="home"
+        className="relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden bg-[url('/Ryel.png')] bg-cover bg-center bg-no-repeat px-6 text-center text-white"
+      >
+        <div className="absolute inset-0 bg-black/40"></div>
+
+        <div className="relative z-10 flex w-full flex-col items-center">
+
+          <p className="mb-6 text-xs tracking-[4px] text-white">
+            A SPECIAL CHRISTMAS EDITION · 2026
+          </p>
+
+          <h1 className="text-center text-5xl font-bold leading-tight md:text-8xl">
+            A Little Something,
+            <br />
+            <span className="font-serif italic text-[#FCE4EC]">
+              Just for You.
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="mx-auto mt-6 w-full max-w-md text-center text-sm leading-7 text-white md:text-base">
+            A little collection of moments, memories, and words that remind you how special you are.
+          </p>
+
+          <button
+            onClick={handleExplore}
+            disabled={showSunflower}
+            className="mt-8 rounded-full bg-[#AD526F] px-8 py-4 text-white transition hover:-translate-y-1 hover:bg-[#91415F] disabled:opacity-70"
+          >
+            Explore 🌻
+          </button>
+
+        </div>
+      </section>
+
+      {/* SCATTERING SUNFLOWERS */}
+      {showSunflower && (
+        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+          {sunflowerPositions.map(([x, y], index) => (
+            <span
+              key={index}
+              className="sunflower-burst absolute left-1/2 top-1/2"
+              style={{
+                "--x": x,
+                "--y": y,
+                animationDelay: `${index * 0.035}s`,
+              }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              🌻
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* ABOUT SECTION */}
+      <section
+        id="about"
+        className="bg-[#FFF8F5] px-8 py-24 text-center md:px-32"
+      >
+        <p className="mb-3 text-xs tracking-[4px] text-[#AD526F]">
+          A LITTLE INTRODUCTION
+        </p>
+
+        <h2 className="mb-6 text-4xl font-serif text-[#5C3042]">
+          Someone Special.
+        </h2>
+
+        <p className="mx-auto max-w-xl leading-8 text-[#80596A]">
+          This little website is dedicated to you, Ryel. A person
+          who makes my life more meaningful. Someone I
+          appreciate more than words can explain.
+        </p>
+      </section>
+
+      {/* MEMORIES SECTION */}
+      <section
+        id="memories"
+        className="bg-[#FCE4EC] px-8 py-24 md:px-20"
+      >
+        <div className="mb-12 text-center">
+          <p className="mb-3 text-xs tracking-[4px] text-[#AD526F]">
+            LITTLE MOMENTS, BIG MEMORIES
+          </p>
+
+          <h2 className="text-4xl font-serif text-[#5C3042] md:text-5xl">
+            Our Little Memories.
+          </h2>
+
+          <p className="mt-4 text-[#80596A]">
+            Every picture holds a story worth remembering.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+        <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+          {/* MEMORY 1 */}
+          <div className="rotate-[-2deg] rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
+            <img
+              src="/1.png"
+              alt="Our memory one"
+              className="h-64 w-full object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <h3 className="mt-4 text-center font-serif text-xl text-[#5C3042]">
+              First Picture Together ♡
+            </h3>
+
+            <p className="mt-2 text-center text-sm text-[#A17C8C]">
+              A moment I'll always treasure.
+            </p>
+          </div>
+
+          {/* MEMORY 2 */}
+          <div className="rotate-[2deg] rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
+            <img
+              src="/2.png"
+              alt="Our memory two"
+              className="h-64 w-full object-cover"
+            />
+
+            <h3 className="mt-4 text-center font-serif text-xl text-[#5C3042]">
+              Our First Samal ♡
+            </h3>
+
+            <p className="mt-2 text-center text-sm text-[#A17C8C]">
+              Thank you for these memories.
+            </p>
+          </div>
+
+          {/* MEMORY 3 */}
+          <div className="rotate-[-1deg] rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
+            <img
+              src="/3.png"
+              alt="Our memory three"
+              className="h-64 w-full object-cover"
+            />
+
+            <h3 className="mt-4 text-center font-serif text-xl text-[#5C3042]">
+              Our First Concert ♡
+            </h3>
+
+            <p className="mt-2 text-center text-sm text-[#A17C8C]">
+              One of my favorite memories.
+            </p>
+          </div>
+
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* LETTER SECTION */}
+      <section
+        id="letter"
+        className="bg-[#AD526F] px-8 py-24 text-center text-white"
+      >
+        <p className="mb-4 text-xs tracking-[4px] text-[#FCE4EC]">
+          WORDS FROM MY HEART
+        </p>
+
+        <h2 className="mb-6 text-4xl font-serif">
+          A Letter For You ♡
+        </h2>
+
+        <p className="mx-auto mb-8 max-w-xl leading-8 text-[#FCE4EC]">
+          There are things I want you to know.
+        </p>
+
+        {!isOpen ? (
+          <button
+            onClick={handleOpenLetter}
+            className="rounded-full bg-[#FFF8F5] px-8 py-4 text-[#AD526F] transition hover:scale-105 hover:bg-[#FCE4EC]"
+          >
+            Open My Letter 💌
+          </button>
+        ) : (
+          <div className="mx-auto max-w-2xl rounded-2xl bg-[#FFF8F5] p-8 text-left text-[#5C3042] shadow-2xl md:p-12">
+
+            <p className="mb-6 text-sm text-[#AD526F]">
+              DECEMBER 25, 2026
+            </p>
+
+            <h3 className="mb-6 text-3xl font-serif">
+              To My Dearest Ryel,
+            </h3>
+
+            <p className="leading-8">
+              Merry Christmas, my lablab! ❤️
+              <br /><br />
+              I just want to tell you nga na appreciate tika kaayo. Thank you for being so patient with me.
+              Please be more patient pa sakoa hehe. Thank you for being so understanding, langg.
+              Ayaw kalimot nga naa ra ko diri permi. Ayaw sariliha imong probs.
+              Unta dili ka makalimot nga naa rko dri andam maminaw sa imo.
+              <br /><br />
+              I'm grateful for every
+              memory we share, and I look forward
+              to making more beautiful memories with you. More Christmas and New Years na i celebrate pa nato.
+              <br /><br />
+              I LOVE YOU ALWAYS AND FOREVER, Ryel.❤️
+              <br /><br />
+              Ayaw ko byae ha, dri raka:))
+              <br /><br />
+              With love,
+            </p>
+
+            <p className="mt-6 font-serif text-2xl italic text-[#AD526F]">
+              Eight ♡
+            </p>
+
+          </div>
+        )}
+      </section>
+
+      {/* SCATTERING HEARTS */}
+      {showHearts && (
+        <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden">
+          {heartPositions.map(([x, y], index) => (
+            <span
+              key={index}
+              className="heart-burst absolute left-1/2 top-1/2"
+              style={{
+                "--x": x,
+                "--y": y,
+                animationDelay: `${index * 0.035}s`,
+              }}
+            >
+              {["❤️", "💕", "💗", "💖"][index % 4]}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* FOOTER */}
+      <footer className="bg-[#FFF8F5] py-8 text-center text-sm text-[#AD526F]">
+        Made with love ♡ · Christmas 2026
+      </footer>
+
+    </main>
   );
-}
+} 
