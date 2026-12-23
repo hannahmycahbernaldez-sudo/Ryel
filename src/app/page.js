@@ -553,7 +553,7 @@ export default function Home() {
               Wishing you happiness, joy and peace. I hope you always see how much you are loved and appreciated, not just by me but also by the people around you.
               May you never lose the good heart that makes you who you are. I hope ma heal ka from the things you don't always talk about.
               <br /><br />
-              I appreciate you more than words can explain. I LOVE YOU ALWAYS AND FOREVER, Ryel.❤️
+             I LOVE YOU ALWAYS AND FOREVER, Ryel. YOU WILL ALWAYS HAVE ME.🫂❤️
               <br /><br />
               With love,
             </p>
