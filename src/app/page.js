@@ -245,7 +245,7 @@ export default function Home() {
             Home
           </a>
           <a href="#soundtrack" className="transition hover:text-[#AD526F]">
-            Soundtrack
+            Playlist
           </a>
           <a href="#about" className="transition hover:text-[#AD526F]">
             About
