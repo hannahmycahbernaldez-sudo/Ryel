@@ -8,6 +8,65 @@ export default function Home() {
   const [showHearts, setShowHearts] = useState(false);
   const [showChristmas, setShowChristmas] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentSong, setCurrentSong] = useState("/palagi.mp3");
+
+  // SONG LIST
+  const songs = [
+    {
+      title: "Palagi",
+      artist: "TJ Monterde",
+      file: "/palagi.mp3",
+      cover: "/palagi.png",
+    },
+    {
+      title: "Libu-libong Buwan",
+      artist: "",
+      file: "/libu.mp3",
+      cover: "/libu.png",
+    },
+    {
+      title: "Last Night on Earth",
+      artist: "Green Day",
+      file: "/last.mp3",
+      cover: "/last.png",
+    },
+    {
+      title: "Walong Bilyon",
+      artist: "TJ Monterde",
+      file: "/walo.mp3",
+      cover: "/walo.png",
+    },
+    {
+      title: "Bawat Piyesa",
+      artist: "Munimuni",
+      file: "/bawat.mp3",
+      cover: "/bawat.png",
+    },
+    {
+      title: "Tahanan",
+      artist: "Munimuni",
+      file: "/tahanan.mp3",
+      cover: "/tahanan.png",
+    },
+    {
+      title: "Your Universe",
+      artist: "Rico Blanco",
+      file: "/your.mp3",
+      cover: "/your.png",
+    },
+    {
+      title: "Sigurado",
+      artist: "TJ Monterde",
+      file: "/sigurado.mp3",
+      cover: "/sigurado.png",
+    },
+    {
+      title: "Balisong",
+      artist: "Rivermaya",
+      file: "/balisong.mp3",
+      cover: "/balisong.png?v=2",
+    },
+  ];
 
   // CHRISTMAS CONFETTI
   useEffect(() => {
@@ -48,7 +107,7 @@ export default function Home() {
     setTimeout(() => {
       setShowSunflower(false);
 
-      document.getElementById("about")?.scrollIntoView({
+      document.getElementById("soundtrack")?.scrollIntoView({
         behavior: "smooth",
       });
     }, 1800);
@@ -83,6 +142,32 @@ export default function Home() {
           console.log("Music playback failed:", error);
         });
     }
+  };
+
+  // PLAY A SELECTED SONG
+  const handleSongPlay = (song) => {
+    const audio = document.getElementById("backgroundMusic");
+
+    if (!audio) return;
+
+    if (currentSong === song.file && isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    audio.src = song.file;
+    audio.load();
+    setCurrentSong(song.file);
+
+    audio.play()
+      .then(() => {
+        setIsPlaying(true);
+      })
+      .catch((error) => {
+        setIsPlaying(false);
+        console.log("Music playback failed:", error);
+      });
   };
 
   const sunflowerPositions = [
@@ -156,17 +241,28 @@ export default function Home() {
         </h2>
 
         <div className="hidden gap-8 text-sm md:flex">
-          <a href="#home" className="transition hover:text-[#AD526F]">Home</a>
-          <a href="#about" className="transition hover:text-[#AD526F]">About</a>
-          <a href="#memories" className="transition hover:text-[#AD526F]">Memories</a>
-          <a href="#letter" className="transition hover:text-[#AD526F]">Letter</a>
+          <a href="#home" className="transition hover:text-[#AD526F]">
+            Home
+          </a>
+          <a href="#soundtrack" className="transition hover:text-[#AD526F]">
+            Soundtrack
+          </a>
+          <a href="#about" className="transition hover:text-[#AD526F]">
+            About
+          </a>
+          <a href="#memories" className="transition hover:text-[#AD526F]">
+            Memories
+          </a>
+          <a href="#letter" className="transition hover:text-[#AD526F]">
+            Letter
+          </a>
         </div>
       </nav>
 
       {/* BACKGROUND MUSIC */}
       <audio
         id="backgroundMusic"
-        src="/palagi.mp3"
+        src={currentSong}
         loop
         preload="auto"
         onEnded={() => setIsPlaying(false)}
@@ -213,7 +309,7 @@ export default function Home() {
           </h1>
 
           <p className="mx-auto mt-6 w-full max-w-md text-center text-sm leading-7 text-white md:text-base">
-            A little collection of moments, memories, and words that remind you how special you are.
+            A little collection of moments, memories, and words that remind you how special you are to me.
           </p>
 
           <button
@@ -244,6 +340,64 @@ export default function Home() {
           ))}
         </div>
       )}
+
+      {/*SOUNDTRACK SECTION */}
+      <section
+        id="soundtrack"
+        className="bg-[#FCE4EC] px-5 py-20 md:px-20"
+      >
+        <div className="mb-10 text-center">
+          <p className="mb-3 text-xs tracking-[4px] text-[#AD526F]">
+            SONGS THAT REMIND ME OF YOU
+          </p>
+
+          <h2 className="text-4xl font-serif text-[#5C3042] md:text-5xl">
+            My Playlist ♡
+          </h2>
+        </div>
+
+        {/* 3 COLUMNS */}
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {songs.map((song) => (
+            <div
+            key={song.title}
+            className="flex items-center gap-3 rounded-xl border border-[#AD526F] bg-[#FFF8F5] p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+              <img
+                src={song.cover}
+                alt={`${song.title} cover`}
+                className="h-14 w-14 shrink-0 rounded-lg object-cover"
+              />
+
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-sm font-bold text-[#5C3042]">
+                  {song.title}
+                </h3>
+
+                <p className="truncate text-xs text-[#AD526F]">
+                  {song.artist || "Unknown Artist"}
+                </p>
+              </div>
+
+              <button
+                onClick={() => handleSongPlay(song)}
+                aria-label={
+                  currentSong === song.file && isPlaying
+                    ? `Pause ${song.title}`
+                    : `Play ${song.title}`
+                }
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#AD526F] text-white transition hover:bg-[#91415F]"
+              >
+                {currentSong === song.file && isPlaying ? "❚❚" : "♫"}
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-10 text-center font-serif text-sm italic text-[#AD526F]">
+          Every song has a story, and some of them remind me of you. ♡
+        </p>
+      </section>
 
       {/* ABOUT SECTION */}
       <section
@@ -392,7 +546,7 @@ export default function Home() {
               I'm grateful for every
               memory we share, and I look forward
               to making more beautiful memories with you. More Christmas and New Years na i celebrate pa nato.
-             And I hope na puhon, celebrating Christmas dili na inani ka bug-at.
+              And I hope na puhon, celebrating Christmas dili na inani ka bug-at.
               <br /><br />
               “Grief has no timeline. Take all the time you need. There's no right or wrong way to miss someone.”
               <br /><br />
