@@ -20,7 +20,7 @@ export default function Home() {
     },
     {
       title: "Libu-libong Buwan",
-      artist: "",
+      artist: "Kyle Raphael",
       file: "/libu.mp3",
       cover: "/libu.png",
     },
