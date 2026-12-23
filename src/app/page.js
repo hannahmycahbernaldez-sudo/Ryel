@@ -1,11 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [showSunflower, setShowSunflower] = useState(false);
   const [showHearts, setShowHearts] = useState(false);
+  const [showChristmas, setShowChristmas] = useState(true);
+
+  // CHRISTMAS CONFETTI
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowChristmas(false);
+    }, 5500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const christmasConfetti = Array.from({ length: 40 }, (_, i) => ({
+    left: `${(i * 17) % 100}%`,
+    delay: `${(i % 10) * 0.15}s`,
+    duration: `${3 + (i % 3)}s`,
+  }));
 
   const handleExplore = () => {
     if (showSunflower) return;
@@ -76,6 +92,25 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#FFF8F5] text-[#5C3042]">
+
+      {/* MERRY CHRISTMAS CONFETTI */}
+      {showChristmas && (
+        <div className="christmas-confetti-container">
+          {christmasConfetti.map((item, index) => (
+            <span
+              key={index}
+              className="christmas-confetti"
+              style={{
+                left: item.left,
+                animationDelay: item.delay,
+                animationDuration: item.duration,
+              }}
+            >
+              MERRY CHRISTMAS, RYEL!
+            </span>
+          ))}
+        </div>
+      )}
 
       {/* NAVBAR */}
       <nav className="flex items-center justify-between px-8 py-6 md:px-16">
@@ -156,7 +191,7 @@ export default function Home() {
         </p>
 
         <h2 className="mb-6 text-4xl font-serif text-[#5C3042]">
-          Someone Special.
+          You Are Loved.
         </h2>
 
         <p className="mx-auto max-w-xl leading-8 text-[#80596A]">
@@ -205,7 +240,7 @@ export default function Home() {
           </div>
 
           {/* MEMORY 2 */}
-          <div className="rotate-[2deg] rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
+          <div className="rotate-2 rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
             <img
               src="/2.png"
               alt="Our memory two"
@@ -222,7 +257,7 @@ export default function Home() {
           </div>
 
           {/* MEMORY 3 */}
-          <div className="rotate-[-1deg] rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
+          <div className="-rotate-1 rounded-sm bg-white p-4 shadow-lg transition hover:-translate-y-2 hover:rotate-0">
             <img
               src="/3.png"
               alt="Our memory three"
@@ -230,7 +265,7 @@ export default function Home() {
             />
 
             <h3 className="mt-4 text-center font-serif text-xl text-[#5C3042]">
-              Our First Concert ♡
+              Our First TJ Concert ♡
             </h3>
 
             <p className="mt-2 text-center text-sm text-[#A17C8C]">
@@ -255,7 +290,7 @@ export default function Home() {
         </h2>
 
         <p className="mx-auto mb-8 max-w-xl leading-8 text-[#FCE4EC]">
-          There are things I want you to know.
+          There are things I want you to appreciate about yourself.
         </p>
 
         {!isOpen ? (
@@ -279,18 +314,26 @@ export default function Home() {
             <p className="leading-8">
               Merry Christmas, my lablab! ❤️
               <br /><br />
-              I just want to tell you nga na appreciate tika kaayo. Thank you for being so patient with me.
-              Please be more patient pa sakoa hehe. Thank you for being so understanding, langg.
-              Ayaw kalimot nga naa ra ko diri permi. Ayaw sariliha imong probs.
-              Unta dili ka makalimot nga naa rko dri andam maminaw sa imo.
+              I just want to tell you nga na-appreciate tika kaayo. Every little thing nga gibuhat nimo pra nko, thank you kaayo.
+              Thank you for making time para satoa. Thank you for being so understanding. Thank you for being so patient with me. Thank you kay ga huna2 ka sako kada lihok nimo.
+              Thank you for always including me and for taking care of me.
+              Also, please ayaw pagbag-o kung unsa ka sa ako. Please be more patient pa sakoa hehe.
+              Please taasa pa imong pasensya hehe.
+              <br /><br />
+              Ayaw kalimot nga naa ra ko diri permi. Ayaw sariliha imong probs or anything nga naga-bother sa imo.
+              Don't be too independent kay I'm here man.
+              Unta dili ka makalimot nga naa ra ko dri andam maminaw sa imo hehe.
+              Please ampingi imong kaugalingon kay ma worry kaayo ko if naa kay bation.
               <br /><br />
               I'm grateful for every
               memory we share, and I look forward
               to making more beautiful memories with you. More Christmas and New Years na i celebrate pa nato.
               <br /><br />
-              I LOVE YOU ALWAYS AND FOREVER, Ryel.❤️
+              Wishing you happiness, joy, and peace. I hope you always see how much you are loved and appreciated, not just by me but also by the people around you. 
+              May you never lose the good heart that makes you who you are. 
               <br /><br />
-              Ayaw ko byae ha, dri raka:))
+              I appreciate you more than words can explain. I LOVE YOU ALWAYS AND FOREVER, Ryel.❤️
+    
               <br /><br />
               With love,
             </p>
@@ -329,4 +372,4 @@ export default function Home() {
 
     </main>
   );
-} 
+}
