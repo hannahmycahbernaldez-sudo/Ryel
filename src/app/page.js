@@ -7,6 +7,7 @@ export default function Home() {
   const [showSunflower, setShowSunflower] = useState(false);
   const [showHearts, setShowHearts] = useState(false);
   const [showChristmas, setShowChristmas] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   // CHRISTMAS CONFETTI
   useEffect(() => {
@@ -15,6 +16,22 @@ export default function Home() {
     }, 5500);
 
     return () => clearTimeout(timer);
+  }, []);
+
+  // AUTOMATICALLY PLAY MUSIC WHEN WEBSITE OPENS
+  useEffect(() => {
+    const audio = document.getElementById("backgroundMusic");
+
+    if (audio) {
+      audio.play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+          console.log("Autoplay was blocked. Please press Play Music.");
+        });
+    }
   }, []);
 
   const christmasConfetti = Array.from({ length: 40 }, (_, i) => ({
@@ -46,6 +63,26 @@ export default function Home() {
     setTimeout(() => {
       setShowHearts(false);
     }, 1800);
+  };
+
+  // MUSIC PLAY / PAUSE
+  const handleMusic = () => {
+    const audio = document.getElementById("backgroundMusic");
+
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio.play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch((error) => {
+          console.log("Music playback failed:", error);
+        });
+    }
   };
 
   const sunflowerPositions = [
@@ -126,6 +163,35 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* BACKGROUND MUSIC */}
+      <audio
+        id="backgroundMusic"
+        src="/palagi.mp3"
+        loop
+        preload="auto"
+        onEnded={() => setIsPlaying(false)}
+        onPause={() => setIsPlaying(false)}
+        onPlay={() => setIsPlaying(true)}
+      />
+
+      {/* MUSIC BUTTON */}
+      <button
+        onClick={handleMusic}
+        className="fixed bottom-6 right-6 z-[150] flex items-center gap-2 rounded-full bg-[#AD526F] px-6 py-4 text-sm font-medium text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-[#91415F]"
+      >
+        {isPlaying ? (
+          <>
+            <span>❚❚</span>
+            Pause Music
+          </>
+        ) : (
+          <>
+            <span>♫</span>
+            Play Music
+          </>
+        )}
+      </button>
+
       {/* HERO SECTION */}
       <section
         id="home"
@@ -134,7 +200,6 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40"></div>
 
         <div className="relative z-10 flex w-full flex-col items-center">
-
           <p className="mb-6 text-xs tracking-[4px] text-white">
             A SPECIAL CHRISTMAS EDITION · 2026
           </p>
@@ -158,7 +223,6 @@ export default function Home() {
           >
             Explore 🌻
           </button>
-
         </div>
       </section>
 
@@ -329,11 +393,10 @@ export default function Home() {
               memory we share, and I look forward
               to making more beautiful memories with you. More Christmas and New Years na i celebrate pa nato.
               <br /><br />
-              Wishing you happiness, joy, and peace. I hope you always see how much you are loved and appreciated, not just by me but also by the people around you. 
-              May you never lose the good heart that makes you who you are. 
+              Wishing you happiness, joy, and peace. I hope you always see how much you are loved and appreciated, not just by me but also by the people around you.
+              May you never lose the good heart that makes you who you are.
               <br /><br />
               I appreciate you more than words can explain. I LOVE YOU ALWAYS AND FOREVER, Ryel.❤️
-    
               <br /><br />
               With love,
             </p>
