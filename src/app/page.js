@@ -354,7 +354,7 @@ export default function Home() {
         </h2>
 
         <p className="mx-auto mb-8 max-w-xl leading-8 text-[#FCE4EC]">
-          There are things I want you to appreciate about yourself.
+          There are things I want you to know and appreciate about yourself.
         </p>
 
         {!isOpen ? (
@@ -392,9 +392,12 @@ export default function Home() {
               I'm grateful for every
               memory we share, and I look forward
               to making more beautiful memories with you. More Christmas and New Years na i celebrate pa nato.
+             And I hope na puhon, celebrating Christmas dili na inani ka bug-at.
               <br /><br />
-              Wishing you happiness, joy, and peace. I hope you always see how much you are loved and appreciated, not just by me but also by the people around you.
-              May you never lose the good heart that makes you who you are.
+              “Grief has no timeline. Take all the time you need. There's no right or wrong way to miss someone.”
+              <br /><br />
+              Wishing you happiness, joy and peace. I hope you always see how much you are loved and appreciated, not just by me but also by the people around you.
+              May you never lose the good heart that makes you who you are. I hope ma heal ka from the things you don't always talk about.
               <br /><br />
               I appreciate you more than words can explain. I LOVE YOU ALWAYS AND FOREVER, Ryel.❤️
               <br /><br />
